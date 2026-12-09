@@ -29,7 +29,7 @@ None of them is needed to run the patcher, only to work on it.
 
 | Package | For |
 | --- | --- |
-| `nasm` | rebuilding `asm/` |
+| `nasm` | rebuilding `asm/`. The committed blobs match 2.16.01 and 3.02; 3.01 assembles some of `asm/` to other bytes and fails the `asm` check. CI builds 3.02 from source |
 | `python3-pyflakes` | the `lint` check |
 | `python3-unicorn` | the checks that run the stubs |
 | `python3-pil`, `fonts-urw-base35` | `tools/txrdump.py`, `tools/assets.py`; `tools/labels.py`, `tools/prompts.py` and their checks |

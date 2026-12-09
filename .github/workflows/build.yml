@@ -35,7 +35,22 @@ jobs:
       # display. A check whose tool is
       # missing skips itself and says so, and check.py counts a skip as a
       # pass, so a package left out here is a green run that tested less.
-      - run: sudo apt-get update && sudo apt-get install -y nasm xvfb fonts-urw-base35 && pip install pyflakes unicorn pillow
+      - run: sudo apt-get update && sudo apt-get install -y xvfb fonts-urw-base35 && pip install pyflakes unicorn pillow
+      # nasm 3.02 from source, the version the blobs are built with. The
+      # image's nasm 3.01 (ubuntu-26.04) encodes some instructions
+      # differently; 3.02 fixed them. nasm.us publishes no checksum; the
+      # SHA-256 is of the tarball whose SHA-512 Fedora's nasm package records.
+      - name: Install nasm 3.02
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o nasm.tar.xz https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-3.02.tar.xz
+          echo "87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d  nasm.tar.xz" | sha256sum -c -
+          tar xJf nasm.tar.xz
+          cd nasm-3.02
+          ./configure > /dev/null
+          make -j"$(nproc)" nasm > /dev/null
+          sudo install -m 755 nasm /usr/local/bin/nasm
+          nasm -v
       - run: xvfb-run -a -s "-screen 0 1600x1400x24" python3 tools/check.py --colour always
 
       # Separately, prove the C still builds and still exports what the
