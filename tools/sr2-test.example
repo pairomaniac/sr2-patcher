@@ -35,8 +35,8 @@ SR2_PFX_JP=
 SR2_PFX_JP_MK=
 
 # How to run: umu with a Proton, or plain wine. Unset, umu-run is taken
-# from PATH and the last Proton-CachyOS by name under
-# ~/.steam/root/compatibilitytools.d.
-SR2_UMU=/usr/bin/umu-run
+# from PATH, else Faugus's own copy, and the last Proton-CachyOS by name
+# under ~/.steam/root/compatibilitytools.d.
+SR2_UMU=$HOME/.local/share/faugus-launcher/umu-run
 SR2_PROTON="$HOME/.steam/root/compatibilitytools.d/Proton-CachyOS Latest"
 #SR2_WINE=/usr/bin/wine
