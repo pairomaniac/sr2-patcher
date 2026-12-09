@@ -330,8 +330,6 @@ that does not fit an issue: pairo@segaonline.net.
   on Windows.
 - **The tachometer needle during the countdown.** Now and then it is
   drawn off its pivot until the race starts.
-- **Stuck leaving the Network menu.** Backing out the moment it opens
-  can leave the game in the transition. Give the menu a second.
 
 ## Planned
 
