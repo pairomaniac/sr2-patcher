@@ -320,11 +320,6 @@ that does not fit an issue: pairo@segaonline.net.
 
 ## Known issues
 
-- **Windows: stutter on laptops with two graphics cards.** The game
-  stutters or skips frames every few seconds, on either screen and
-  with either card. Seen with AMD integrated and NVIDIA at 60 Hz. No
-  workaround yet; with a report, name both cards, the resolution and
-  the refresh rate.
 - **Half of the team room black.** Rare, usually after an ALT+TAB:
   the team room comes back half black or garbled. Seen on Linux and
   on Windows.
